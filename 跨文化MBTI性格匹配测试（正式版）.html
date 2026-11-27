@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>趣味跨文化MBTI人格匹配测试</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --blue:#008B8B;
+    --blue-deep:#026B6B;
+    --blue-soft:#E4F1F0;
+    --cream:#F7F4EC;
+    --cream-2:#FFFDF7;
+    --ink:#1F2E2D;
+    --ink-soft:#5B6E6D;
+    --ink-faint:#8A9A98;
+    --line:#E2DCCB;
+    --shadow:0 10px 30px rgba(0,80,80,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.7;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ===== 强制置顶免责声明 ===== */
+  .disclaimer{
+    position:sticky;top:0;z-index:100;
+    background:#EFEFEA;
+    border-bottom:1px solid #DCD8CC;
+    padding:10px 16px;
+    font-size:12.5px;
+    line-height:1.6;
+    color:#3B4847;
+  }
+  .disclaimer .tag{
+    display:inline-block;
+    background:#DCD8CC;
+    color:#31403F;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:.08em;
+    padding:1px 6px;
+    border-radius:3px;
+    margin-right:6px;
+    vertical-align:1px;
+  }
+  .disclaimer strong{font-weight:700;color:#283635}
+
+  .wrap{
+    max-width:760px;margin:0 auto;padding:22px 18px 60px;
+  }
+  .view{display:none;animation:fadeUp .45s ease both}
+  .view.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.22em;color:var(--blue);
+    font-weight:500;text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+
+  /* ===== 首页 ===== */
+  .hero{
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:38px 28px 32px;
+    box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-60px;top:-60px;
+    width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(0,139,139,.10),transparent 70%);
+  }
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--blue);margin-bottom:12px}
+  h1{
+    font-family:"Noto Serif SC","Songti SC",serif;
+    font-size:30px;line-height:1.35;
+    font-weight:700;margin:0 0 10px;letter-spacing:.01em;
+  }
+  h1 .accent{color:var(--blue)}
+  .sub{color:var(--ink-soft);font-size:14px;margin:0 0 26px}
+
+  .specs{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px}
+  .specs li{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:14px;color:#31413F;line-height:1.6;
+  }
+  .specs li .idx{
+    flex:0 0 auto;width:18px;height:18px;border-radius:50%;
+    background:var(--blue-soft);color:var(--blue-deep);
+    font-size:10.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:3px;
+  }
+  .specs b{font-weight:600;color:var(--ink)}
+
+  .dims{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 26px;
+  }
+  .dim-card{
+    background:var(--blue-soft);border-radius:12px;
+    padding:10px 6px;text-align:center;
+  }
+  .dim-card .l{font-family:"Noto Serif SC",serif;font-size:15px;color:var(--blue-deep);font-weight:600;letter-spacing:.04em}
+  .dim-card .n{display:block;font-size:10.5px;color:#5F7C7B;margin-top:2px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+  .chip{
+    font-size:12px;color:#4A5D5B;background:#F1EEE2;
+    border:1px solid #E7E1CF;border-radius:999px;
+    padding:5px 12px;
+  }
+
+  .btn{
+    appearance:none;border:0;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:500;
+    border-radius:999px;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{
+    background:var(--blue);color:#fff;
+    padding:15px 30px;width:100%;
+    box-shadow:0 8px 22px rgba(0,139,139,.25);
+    letter-spacing:.04em;
+  }
+  .btn-primary:hover{background:var(--blue-deep)}
+  .btn-ghost{
+    background:transparent;color:var(--blue-deep);
+    border:1px solid #BFD9D6;
+    padding:13px 22px;
+  }
+  .btn-ghost:hover{background:var(--blue-soft)}
+  .btn-ghost:disabled{opacity:.38;cursor:not-allowed;background:transparent}
+  .btn-quiet{
+    background:transparent;color:var(--ink-soft);
+    padding:12px 18px;border:1px solid var(--line);
+  }
+  .btn-quiet:hover{color:var(--blue-deep);border-color:#BFD9D6}
+
+  .hero-foot{
+    margin-top:16px;font-size:11.5px;color:var(--ink-faint);text-align:center;
+  }
+
+  /* ===== 答题页 ===== */
+  .progress-block{margin-bottom:22px}
+  .progress-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:8px;
+  }
+  .progress-label{font-size:12.5px;letter-spacing:.1em;color:var(--ink-soft)}
+  .progress-num{
+    font-family:"Noto Serif SC",serif;font-size:15px;color:var(--blue-deep);font-weight:600;
+  }
+  .bar{
+    height:5px;border-radius:4px;background:#E7E2D3;overflow:hidden;
+  }
+  .bar > i{
+    display:block;height:100%;width:0;
+    background:linear-gradient(90deg,#26A5A5,var(--blue));
+    border-radius:4px;
+    transition:width .4s cubic-bezier(.4,0,.2,1);
+  }
+  .groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .group{opacity:.45;transition:opacity .3s}
+  .group.on{opacity:1}
+  .group .gt{
+    display:flex;justify-content:space-between;font-size:10.5px;color:#4F6361;margin-bottom:4px;
+  }
+  .group .gt .gk{font-weight:600;letter-spacing:.06em;color:var(--blue-deep)}
+  .group .gbar{height:3px;border-radius:3px;background:#E3DDCC;overflow:hidden}
+  .group .gbar > i{display:block;height:100%;width:0;background:var(--blue);border-radius:3px;transition:width .35s ease}
+
+  .card{
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:30px 24px 26px;
+    box-shadow:var(--shadow);
+  }
+  .q-meta{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:11.5px;letter-spacing:.08em;color:var(--ink-faint);
+    margin-bottom:16px;
+  }
+  .q-meta .stage{color:var(--blue);font-weight:500}
+  .q-title{
+    font-family:"Noto Serif SC",serif;
+    font-size:20px;line-height:1.55;font-weight:600;
+    margin:0 0 6px;
+  }
+  .q-hint{font-size:12.5px;color:var(--ink-faint);margin:0 0 22px}
+  .options{display:grid;gap:11px}
+  .opt{
+    display:flex;gap:12px;align-items:flex-start;
+    width:100%;text-align:left;
+    background:#FCFAF2;
+    border:1px solid #E6E0CE;
+    border-radius:13px;
+    padding:15px 16px;
+    cursor:pointer;
+    font-family:inherit;font-size:15px;line-height:1.6;color:#2B3B39;
+    transition:border-color .2s,background .2s,transform .15s,box-shadow .2s;
+  }
+  .opt:hover{border-color:#B7D6D3;background:#FFFEF8}
+  .opt:active{transform:scale(.995)}
+  .opt .key{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+    background:#EDEADD;color:#5E7270;
+    font-size:12.5px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+    transition:background .2s,color .2s;
+  }
+  .opt.sel{
+    border-color:var(--blue);background:var(--blue-soft);
+    box-shadow:0 6px 18px rgba(0,139,139,.12);
+  }
+  .opt.sel .key{background:var(--blue);color:#fff}
+
+  .nav{display:flex;gap:10px;margin-top:22px}
+  .nav .btn{flex:1}
+  .kbd-tip{font-size:11px;color:var(--ink-faint);text-align:center;margin-top:14px}
+
+  /* ===== 结果页 ===== */
+  .res-head{
+    background:linear-gradient(160deg,#036868,#008B8B 55%,#12A0A0);
+    color:#fff;border-radius:22px;
+    padding:36px 26px 30px;
+    box-shadow:0 16px 40px rgba(0,110,110,.22);
+    position:relative;overflow:hidden;
+  }
+  .res-head::after{
+    content:"";position:absolute;right:-70px;bottom:-90px;
+    width:230px;height:230px;border-radius:50%;
+    background:rgba(255,255,255,.10);
+  }
+  .res-head .rh-kicker{font-size:11.5px;letter-spacing:.22em;opacity:.85;margin-bottom:10px}
+  .type-code{
+    font-family:"Noto Serif SC",serif;
+    font-size:46px;font-weight:700;letter-spacing:.14em;line-height:1.1;margin:0;
+  }
+  .type-nick{font-size:15px;margin:8px 0 0;opacity:.92}
+  .head-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:2}
+  .head-pill{
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:12px;padding:9px 14px;
+    font-size:12px;line-height:1.5;
+  }
+  .head-pill b{display:block;font-size:18px;font-family:"Noto Serif SC",serif;font-weight:600;margin-bottom:2px}
+  .head-note{font-size:10.5px;opacity:.75;margin-top:14px}
+
+  .section{
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px 22px 22px;
+    margin-top:16px;
+  }
+  .s-head{display:flex;gap:10px;align-items:baseline;margin-bottom:14px}
+  .s-num{
+    font-family:"Noto Serif SC",serif;
+    font-size:12px;color:var(--blue);letter-spacing:.1em;font-weight:600;
+    flex:0 0 auto;
+  }
+  .s-title{
+    font-family:"Noto Serif SC",serif;
+    font-size:17px;font-weight:600;margin:0;line-height:1.4;
+  }
+  .s-body{font-size:14.5px;color:#33413F;line-height:1.85}
+  .s-body p{margin:0 0 12px}
+  .s-body p:last-child{margin-bottom:0}
+  .s-body .lead{color:var(--ink-soft);font-size:13px}
+  .kv{display:grid;gap:10px;margin-top:4px}
+  .kv-row{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:11px 14px;background:#FAF7EC;border-radius:10px;
+    font-size:14px;
+  }
+  .kv-row .k{
+    flex:0 0 92px;color:var(--ink-soft);font-size:13px;letter-spacing:.02em;
+  }
+  .kv-row .v{flex:1;color:#26352F}
+  .kv-row .v strong{color:var(--blue-deep);font-weight:600}
+
+  .dim-list{display:grid;gap:12px;margin-top:18px}
+  .dim-row{display:grid;grid-template-columns:64px 1fr 38px;gap:10px;align-items:center}
+  .dim-row .dl{font-size:11.5px;color:var(--ink-soft);letter-spacing:.04em}
+  .dim-row .dtrack{height:6px;border-radius:4px;background:#E9E4D5;overflow:hidden}
+  .dim-row .dtrack i{display:block;height:100%;background:var(--blue);border-radius:4px;width:0;transition:width .8s ease}
+  .dim-row .dp{font-family:"Noto Serif SC",serif;font-size:12.5px;color:var(--blue-deep);text-align:right}
+
+  .bullet{display:grid;gap:10px}
+  .bullet div{
+    display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.7;
+  }
+  .bullet div .bdot{
+    flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:10px;
+  }
+
+  .quote-box{
+    background:var(--blue-soft);
+    border-left:3px solid var(--blue);
+    border-radius:0 10px 10px 0;
+    padding:14px 16px;
+    font-size:14px;line-height:1.8;color:#25403D;
+  }
+
+  .tiny-note{font-size:10.5px;color:var(--ink-faint);margin-top:12px;letter-spacing:.02em}
+
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .actions .btn{width:100%;text-align:center;padding:14px 10px;font-size:14px}
+  .share-tip{
+    text-align:center;font-size:11.5px;color:var(--ink-faint);margin-top:14px;
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:36px;transform:translate(-50%,16px);
+    background:#1E3A38;color:#fff;
+    font-size:13px;padding:10px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:all .3s ease;z-index:200;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:520px){
+    .wrap{padding:16px 14px 50px}
+    .hero{padding:30px 20px 26px}
+    h1{font-size:25px}
+    .type-code{font-size:38px}
+    .card{padding:24px 18px 20px}
+    .q-title{font-size:18px}
+    .opt{font-size:14.5px;padding:14px}
+    .kv-row .k{flex-basis:76px}
+    .disclaimer{font-size:11.5px;padding:9px 12px}
+    .dims{grid-template-columns:repeat(4,1fr);gap:6px}
+    .dim-card .n{display:none}
+  }
+  @media print{
+    .disclaimer{position:static}
+    .actions,.share-tip{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 强制置顶免责声明 ===== -->
+<div class="disclaimer">
+  <span class="tag">重要声明</span><strong>本测试为纯娱乐趣味内容</strong>，基于简易MBTI人格偏好模拟分析，所有匹配百分比、人格适配、年龄区间、金钱观描述均为趣味估算、非科学测量，不构成心理诊断、婚恋建议、国籍人群定论。不存在中外人群优劣对比，所有跨国适配仅为人格性格参考，感情长久取决于三观、沟通与现实相处。
+</div>
+
+<div class="wrap">
+
+  <!-- ===== 视图：首页 ===== -->
+  <div class="view active" id="view-home">
+    <div class="brand"><span class="dot"></span>Tidal Personality Lab · 趣味人格测试</div>
+
+    <div class="hero">
+      <div class="kicker">80 题 · 四维度 · 跨文化适配画像</div>
+      <h1>趣味跨文化<br><span class="accent">MBTI人格匹配测试</span></h1>
+      <p class="sub">先选性别与人生阶段，再答 80 道题，你会得到一份属于自己的性格画像，以及一份对应异性的跨文化趣味适配参考。</p>
+
+      <ul class="specs">
+        <li><span class="idx">1</span><span><b>适用人群全覆盖</b>：大学生未婚、青年未婚、离异无娃、离异带娃、中老年找老伴人群</span></li>
+        <li><span class="idx">2</span><span><b>适配参考</b>：欧美成年单身异性趣味人格适配（按所选性别匹配）</span></li>
+        <li><span class="idx">3</span><span><b>测试体系</b>：标准简易 MBTI 80 题完整版量表</span></li>
+        <li><span class="idx">4</span><span><b>四维度</b>：E/I、S/N、T/F、J/P，每个维度精准 20 题，共 80 题二选一计分</span></li>
+      </ul>
+
+      <div class="dims">
+        <div class="dim-card"><span class="l">E / I</span><span class="n">外向 · 内向</span></div>
+        <div class="dim-card"><span class="l">S / N</span><span class="n">实感 · 直觉</span></div>
+        <div class="dim-card"><span class="l">T / F</span><span class="n">思考 · 情感</span></div>
+        <div class="dim-card"><span class="l">J / P</span><span class="n">判断 · 感知</span></div>
+      </div>
+
+      <div class="chips">
+        <span class="chip">在校大学生 · 未婚零基础</span>
+        <span class="chip">青年未婚</span>
+        <span class="chip">离异 · 无子女</span>
+        <span class="chip">离异 · 带娃</span>
+        <span class="chip">中老年 · 找老伴</span>
+      </div>
+
+      <button class="btn btn-primary" id="btn-start">开始测试 · 约 6 分钟</button>
+      <p class="hero-foot">结果含 6 大板块：性格画像 · 匹配理由 · 隐藏优势 · 适配画像 · 摩擦提醒 · 最终小结</p>
+    </div>
+  </div>
+
+  <!-- ===== 视图：答题页 ===== -->
+  <div class="view" id="view-quiz">
+    <div class="progress-block">
+      <div class="progress-top">
+        <span class="progress-label" id="progress-label">测试进度</span>
+        <span class="progress-num" id="progress-num">0%</span>
+      </div>
+      <div class="bar"><i id="bar-all"></i></div>
+      <div class="groups" id="groups"></div>
+    </div>
+
+    <div class="card">
+      <div class="q-meta">
+        <span id="q-index">第 1 / 81 题</span>
+        <span class="stage" id="q-stage">人群定位</span>
+      </div>
+      <h2 class="q-title" id="q-title">你的情感人生阶段是？</h2>
+      <p class="q-hint" id="q-hint">这一题不计入 MBTI 计分，只用于匹配年龄区间与画像。</p>
+      <div class="options" id="options"></div>
+      <div class="nav">
+        <button class="btn btn-ghost" id="btn-prev">上一步</button>
+        <button class="btn btn-primary" id="btn-next" disabled>下一步</button>
+      </div>
+      <p class="kbd-tip">选择后会自动进入下一题，也可以随时回看上一步修改。</p>
+    </div>
+  </div>
+
+  <!-- ===== 视图：结果页 ===== -->
+  <div class="view" id="view-result">
+    <div class="res-head">
+      <div class="rh-kicker">你的专属趣味人格结果</div>
+      <h2 class="type-code" id="res-code">INFP</h2>
+      <p class="type-nick" id="res-nick">浪漫型梦想者</p>
+      <div class="head-row">
+        <div class="head-pill">人格匹配度<b id="res-match">82%</b></div>
+        <div class="head-pill">适配年龄区间<b id="res-age">28–40岁</b></div>
+        <div class="head-pill">金钱观类型<b id="res-money">共同规划型</b></div>
+      </div>
+      <p class="head-note">趣味估算 · 非科学测量 · 仅作人格性格参考</p>
+    </div>
+
+    <div id="result-sections"></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-copy">一键复制结果文案</button>
+      <button class="btn btn-quiet" id="btn-restart">重新测试</button>
+    </div>
+    <p class="share-tip">结果卡片适合截图分享到小红书 / 朋友圈</p>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+/* ============================================================
+   1. 基础数据
+   ============================================================ */
+const DIMS = [
+  { key:'EI', letters:['E','I'], label:'E / I', name:'外向 · 内向' },
+  { key:'SN', letters:['S','N'], label:'S / N', name:'实感 · 直觉' },
+  { key:'TF', letters:['T','F'], label:'T / F', name:'思考 · 情感' },
+  { key:'JP', letters:['J','P'], label:'J / P', name:'判断 · 感知' }
+];
+
+/* 第 0 题：性别选择 */
+const GENDERS = [
+  { key:'female', label:'女' },
+  { key:'male',   label:'男' }
+];
+
+/* 第 1 题：情感人生阶段（不计分） */
+const STAGES = [
+  { key:'college',  label:'在校大学生｜未婚零基础', age:'24–32岁', note:'课业与初入社会的节奏为主' },
+  { key:'youth',    label:'青年未婚｜有恋爱经验、不急婚', age:'28–40岁', note:'有经历，也更清楚自己要什么' },
+  { key:'divorce0', label:'离异单身｜无子女', age:'33–45岁', note:'重新开始，边界感更清晰' },
+  { key:'divorceK', label:'离异单身｜带娃生活', age:'35–48岁', note:'生活重心包含孩子与家庭节奏' },
+  { key:'senior',   label:'中老年｜寻求安稳老伴陪伴', age:'50岁以上', note:'更看重安稳与日常陪伴' }
+];
+
+/* 80 道题：每维度 20 题，二选一 */
+const RAW = {
+  EI: [
+    ['主动加入不熟悉人群的话题，很快就能聊开','先观察气氛，等有人先来搭话'],
+    ['周末更想出门见朋友、参加活动','更想在家安静待着，做点自己的事'],
+    ['长时间社交之后，你反而更有精神','需要独处一段时间才能回血'],
+    ['心里有事，你倾向找人说出来','先自己消化，想清楚了再说'],
+    ['打电话比发消息更让你自在','文字沟通比打电话更自在'],
+    ['到了新环境，你很快就能和周围人熟络','需要一段时间才能适应新环境'],
+    ['人多的场合，你表达得更流畅','人少的场合，你表达得更清楚'],
+    ['你不太介意成为话题的中心','你更喜欢听别人说，自己少开口'],
+    ['情绪通常写在脸上，别人容易看出来','情绪不太外露，别人常猜不准'],
+    ['认识新朋友让你觉得兴奋','认识新朋友让你有点消耗'],
+    ['一个人待久了，你会想找人说说话','一个人待着，你觉得很舒服'],
+    ['有分歧时，你更愿意当面直接聊开','更愿意私下慢慢沟通'],
+    ['你的朋友分布很广，认识很多不同圈子的人','你深交的只有少数几个人'],
+    ['有人陪着你，你更容易进入状态','你独自一人时效率最高'],
+    ['你喜欢即兴、热络的对话','你喜欢有准备、有深度的长谈'],
+    ['在团队里，你常主动发起讨论','你等议题清楚之后再发言'],
+    ['一个人吃饭，你会有点不自在','一个人吃饭，你完全没问题'],
+    ['你习惯把当下的感受说出来','你更常把想法先留在心里'],
+    ['你的能量是向外发散的，越热闹越有劲','你的能量是向内收的，越安静越自在'],
+    ['陌生的场合被点名介绍，你会顺势多介绍自己几句','简短带过，尽快把焦点让出去']
+  ],
+  SN: [
+    ['你更相信亲身验证过的经验','你更相信直觉和推理'],
+    ['你先注意到具体细节','你先看到整体方向'],
+    ['做事你习惯按步骤、按说明来','凭自己的理解摸索着来'],
+    ['你更喜欢能马上落地的方法','你更喜欢概念和可能性'],
+    ['聊天你偏爱具体的人和事','聊天你偏爱想法和假设'],
+    ['你记得住具体的细节和数据','你记得住整体的印象和感觉'],
+    ['你更在意当下的真实状况','你更爱畅想未来的样子'],
+    ['“先大概这样”的说法让你不放心','说得差不多、够用就行'],
+    ['你喜欢明确的计划和步骤','你喜欢留白和探索空间'],
+    ['你描述事情偏写实、讲经过','你描述事情偏比喻、爱联想'],
+    ['你更信任成熟的流程和前人经验','你更信任自己的想法和原创方案'],
+    ['你判断时先看现实条件允许什么','先想有没有新的可能'],
+    ['熟悉带来的稳定让你安心','新鲜带来的刺激让你兴奋'],
+    ['你按字面意思理解别人说的话','你常听出话里的言外之意'],
+    ['你喜欢把事情说清楚、讲具体','你喜欢点到为止，留点想象'],
+    ['审美上你偏爱真实、自然的东西','你偏爱创意、抽象的表达'],
+    ['做事你先看可行性','做事你先看意义感'],
+    ['你习惯用具体的例子讲道理','习惯从道理再推到例子'],
+    ['你容易被眼前的具体好处打动','你容易被长远蓝图打动'],
+    ['你常想“事情本来应该怎样”','你常想“事情还可以怎样”']
+  ],
+  TF: [
+    ['做决定时，你先看利弊和逻辑','先看感受和关系'],
+    ['别人诉苦时，你先给出解决办法','先安抚他的情绪'],
+    ['你更容易被事实说服','更容易被真诚打动'],
+    ['你表达意见比较直接','表达意见比较顾及对方感受'],
+    ['在团队里，你更在意结果对不对','更在意大家开不开心'],
+    ['被批评时，你先判断批评有没有道理','先感到受伤，再想道理'],
+    ['你更愿意讲道理，而不是讲情面','更愿意讲情面，而不是讲道理'],
+    ['评价一个作品，你主要看标准和水准','主要看它传递的情感'],
+    ['冲突中你能抽离出来保持冷静','情绪容易卷进去'],
+    ['你更希望别人说你“靠谱”','更希望别人说你“温暖”'],
+    ['安慰人时，你会说“我帮你分析一下”','会说“我懂你的感受”'],
+    ['承诺你更看重能不能兑现','更看重对方那份心意'],
+    ['你喜欢有据可依的判断','你喜欢跟着感觉做判断'],
+    ['遇到分歧，你先讲清事实','先找双方的共同点'],
+    ['团体决策时，你更在乎规则公平','更在乎照顾到弱者'],
+    ['你不太容易被别人的情绪影响','你容易被别人的情绪感染'],
+    ['你觉得“对事不对人”很重要','你觉得“对事不对人”太冷了'],
+    ['朋友做选择时，你先看合不合理','先理解他的处境'],
+    ['你更愿意做那个说真话的人','更愿意做那个说软话的人'],
+    ['你的决策更像理性计算','更像情感权衡']
+  ],
+  JP: [
+    ['你喜欢提前把行程定好','喜欢到了再看情况'],
+    ['列待办清单让你安心','列待办清单让你有压力'],
+    ['你更享受“完成”的感觉','更享受“探索”的过程'],
+    ['计划临时变化，你会不太适应','你适应得很快'],
+    ['做事先规划，再执行','边做边调整'],
+    ['你重视准时，讨厌拖延','时间灵活一点更舒服'],
+    ['一旦决定，你就不太想再改','你愿意一直保留选择'],
+    ['衣物抽屉你会分门别类','找得到就行'],
+    ['你更在意秩序和规则','更在意自由和弹性'],
+    ['你习惯提前把事情做完','常在截止前冲刺'],
+    ['开会前你希望有明确议程','更喜欢自由讨论'],
+    ['旅行你更爱做好攻略','更爱走到哪算哪'],
+    ['你不喜欢半途而废的安排','随时可以换方向'],
+    ['“定下来”让你觉得安全','“留着可能”让你更自在'],
+    ['多件事在手，你会排好顺序一件件做完','多线并行，随时切换'],
+    ['含糊的承诺让你不安','慢慢看，不着急'],
+    ['你的日程表偏满、偏密','你的日程表偏空、偏松'],
+    ['收尾让你有成就感','收尾对你比较难'],
+    ['你倾向先排除选项再决定','愿意再收集更多信息'],
+    ['别人临时改约，你会有点烦','你觉得也挺好']
+  ]
+};
+
+const QUESTIONS = [];
+DIMS.forEach(function(dim){
+  RAW[dim.key].forEach(function(pair){
+    QUESTIONS.push({
+      dim: dim.key,
+      a: { text: pair[0], v: dim.letters[0] },
+      b: { text: pair[1], v: dim.letters[1] }
+    });
+  });
+});
+const TOTAL_STEPS = QUESTIONS.length + 2; // 性别 + 人群定位 + 80 题 = 82
+
+/* 16 型人格画像 */
+const TYPES = {
+  ISTJ: { nick:'务实型守护者', traits:'稳定、守信、重秩序与细节，做事讲依据；不轻易承诺，承诺了就兑现。', intimacy:'亲密关系中慢热，用行动而不是甜言表达在意，看重长期稳定与责任感。', love:'务实克制型恋爱：固定节奏、清晰边界，少惊喜但极可靠。', persona:'ISTJ / ESTJ 型 · 生活秩序稳定的欧美务实男性' },
+  ISFJ: { nick:'温柔型照料者', traits:'体贴、细心，记得住别人的小习惯；常先照顾他人，再考虑自己。', intimacy:'在亲密关系中以付出表达爱，容易过度迁就，需要被明确肯定。', love:'温火慢炖式恋爱：重日常陪伴与仪式感，不擅长主动索取。', persona:'ISFJ / ESFJ 型 · 顾家、重日常照顾的欧美男性' },
+  INFJ: { nick:'洞察型理想者', traits:'敏感、洞察力强，重视意义与深度；外表温和，内心有清晰的价值底线。', intimacy:'渴望精神共鸣，一旦认定极为投入，也容易被浅层关系消耗。', love:'深度对话起步，先建立信任再交付情感，慢热但长情。', persona:'INFJ / INFP 型 · 内省、重精神共鸣的欧美男性' },
+  INTJ: { nick:'独立型建筑师', traits:'目标清晰、逻辑强、独立自洽；不热衷社交，但对认定的人高度忠诚。', intimacy:'重视智性契合与个人空间，不喜欢情绪化的拉扯。', love:'理性务实的长期主义恋爱：先评估契合度，再稳定投入。', persona:'INTJ / INTP 型 · 独立、目标清晰的欧美智性男性' },
+  ISTP: { nick:'冷静型实干者', traits:'动手能力强、情绪稳定、不爱解释；习惯用解决问题代替表达情绪。', intimacy:'亲密关系中给足空间，不黏人，也不擅长应对密集的情绪需求。', love:'并肩式恋爱：一起做事比一起谈心更自在。', persona:'ISTP / ESTP 型 · 动手能力强、话不多的欧美实用派' },
+  ISFP: { nick:'感受型艺术家', traits:'温和、审美敏锐、活在当下；不喜欢冲突，也不喜欢被规则束缚。', intimacy:'用细节和小惊喜表达喜欢，需要被温柔对待。', love:'氛围感恋爱：重体验与感受，回避正面冲突。', persona:'ISFP / ESFP 型 · 审美细腻、重视体验的欧美男性' },
+  INFP: { nick:'浪漫型梦想者', traits:'内心世界丰富、共情力强、重视真诚；对关系有较高的理想化期待。', intimacy:'极度投入且忠诚，但容易内耗与自我怀疑。', love:'先动心再靠近的慢热型，需要被理解和被认真回应。', persona:'INFP / INFJ 型 · 温和理想主义的欧美男性' },
+  INTP: { nick:'思辨型探索者', traits:'好奇、理性、脑内戏多；喜欢把问题想透，不太擅长应酬。', intimacy:'靠思想交流建立连接，情绪表达偏少。', love:'松弛的智性恋爱：怕被管控，需要大量独处时间。', persona:'INTP / INTJ 型 · 好奇、乐于深聊的欧美技术型男性' },
+  ESTP: { nick:'行动型挑战者', traits:'反应快、敢冒险、现场感强；喜欢即时反馈与真实体验。', intimacy:'热情直接、节奏快，容易被新鲜感驱动。', love:'高浓度即时型恋爱：一起玩、一起闯，讨厌拖沓与猜测。', persona:'ESTP / ISTP 型 · 爱运动、行动力强的欧美男性' },
+  ESFP: { nick:'热情型表演者', traits:'开朗、感染力强、活在当下；擅长把气氛变好，情绪表达丰富。', intimacy:'主动表达爱意，需要被回应和被看见。', love:'热烈外放型恋爱：重视陪伴与共同体验，不耐长期冷处理。', persona:'ESFP / ENFP 型 · 社交活跃、情绪外放的欧美男性' },
+  ENFP: { nick:'灵感型联结者', traits:'热情、想象力丰富、对人敏感；擅长发现别人的闪光点。', intimacy:'投入且表达丰富，渴望深度联结与被懂。', love:'快速升温、但需要持续新鲜感的恋爱，怕被关系格式化。', persona:'ENFP / ENFJ 型 · 表达丰富、重视情感联结的欧美男性' },
+  ENTP: { nick:'辩论型创新者', traits:'脑子快、爱挑战观点、幽默；喜欢可能性胜过确定性。', intimacy:'用聊天和斗嘴表达亲密，回避过于沉重的情绪。', love:'玩伴式恋爱：需要精神刺激与自由度。', persona:'ENTP / ENFP 型 · 幽默、爱讨论的欧美创意型男性' },
+  ESTJ: { nick:'秩序型管理者', traits:'果断、执行力强、重规则与效率；习惯把生活和关系都安排清楚。', intimacy:'承担多、安排多，关心常以“替你决定”的方式出现。', love:'务实高效型恋爱：重视结果与承诺兑现。', persona:'ESTJ / ENTJ 型 · 责任明确、执行力强的欧美男性' },
+  ESFJ: { nick:'热忱型组织者', traits:'热心、会照顾人、重视关系和谐与群体认可。', intimacy:'投入度高，需要明确的回应与稳定的归属感。', love:'家庭式恋爱：讲日常、讲仪式、讲双方亲友的融合。', persona:'ESFJ / ENFJ 型 · 重视家庭氛围的欧美男性' },
+  ENFJ: { nick:'引导型协调者', traits:'有感染力、擅长鼓舞他人、重视关系中的共同成长。', intimacy:'主动经营，愿意为对方调整，但容易过度付出。', love:'深度经营型恋爱：重沟通、重规划、重“我们”的叙事。', persona:'ENFJ / ENFP 型 · 擅长沟通、重视关系的欧美男性' },
+  ENTJ: { nick:'掌控型领导者', traits:'目标导向、气场强、擅长做决定；对自己和伴侣都有较高标准。', intimacy:'直接坦率，重视共同目标与效率。', love:'强强联手的战略型恋爱：讨厌拖延与含糊。', persona:'ENTJ / ESTJ 型 · 有主导力、目标明确的欧美男性' }
+};
+
+const MONEY = {
+  TJ: { name:'独立AA型', desc:'账目清晰、各付各的，规则先讲明，谁也不欠谁，久了反而少纠纷。' },
+  TP: { name:'随性松弛型', desc:'大钱一起商量、小钱不计较，谁方便谁买单，不太做复杂记账。' },
+  FJ: { name:'共同规划型', desc:'倾向共同账户与长期规划，把“我们的未来”直接算进预算里。' },
+  FP: { name:'包容扶持型', desc:'经济上更讲互相兜底，谁暂时紧一点，另一个就先撑着。' }
+};
+
+/* 优势句式词库 */
+const TRAIT = {
+  E:'开朗、能带动气氛的表达力', I:'安静、专注、有内在世界',
+  S:'踏实、把生活过得具体的能力', N:'想象力与洞察力',
+  T:'清晰理性的判断力', F:'共情力、会照顾人的情绪',
+  J:'可靠、有计划、说到做到', P:'松弛、包容、不制造压力的气质'
+};
+const VALUE = {
+  E:'主动沟通与热情', I:'尊重独处与深度交流',
+  S:'务实与可靠', N:'好奇心与精神共鸣',
+  T:'直接清晰、不含糊', F:'温柔与情绪理解',
+  J:'确定感与长期承诺', P:'自由与弹性'
+};
+
+/* ============================================================
+   2. 状态与工具
+   ============================================================ */
+const state = { step: 0, answers: {} , result: null };
+const $ = function(id){ return document.getElementById(id); };
+
+function hashStr(s){
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++){
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+
+/* ============================================================
+   3. 答题页渲染
+   ============================================================ */
+function buildGroups(){
+  const box = $('groups');
+  box.innerHTML = DIMS.map(function(d){
+    return '<div class="group" data-dim="' + d.key + '">'
+      + '<div class="gt"><span class="gk">' + d.label + '</span><span class="gc" id="gc-' + d.key + '">0/20</span></div>'
+      + '<div class="gbar"><i id="gb-' + d.key + '"></i></div>'
+      + '</div>';
+  }).join('');
+}
+
+function answeredInDim(key){
+  let n = 0;
+  QUESTIONS.forEach(function(q, i){
+    if (q.dim === key && state.answers[i]) n++;
+  });
+  return n;
+}
+
+function updateProgress(){
+  const answered = Object.keys(state.answers).length;
+  const pct = Math.round(answered / TOTAL_STEPS * 100);
+  $('progress-num').textContent = pct + '%';
+  $('bar-all').style.width = pct + '%';
+
+  DIMS.forEach(function(d){
+    const n = answeredInDim(d.key);
+    const el = $('gc-' + d.key), bar = $('gb-' + d.key), grp = document.querySelector('.group[data-dim="' + d.key + '"]');
+    if (el) el.textContent = n + '/20';
+    if (bar) bar.style.width = (n / 20 * 100) + '%';
+    if (grp) grp.classList.toggle('on', state.step > 0 && QUESTIONS[state.step - 1] && QUESTIONS[state.step - 1].dim === d.key);
+  });
+}
+
+function renderStep(){
+  const step = state.step;
+  const isGender = step === 0;
+  const isStage = step === 1;
+
+  $('q-index').textContent = '第 ' + (step + 1) + ' / ' + TOTAL_STEPS + ' 题';
+  $('btn-prev').disabled = step === 0;
+
+  if (isGender){
+    $('q-stage').textContent = '基本信息 · 不计分';
+    $('q-title').textContent = '你的性别是？';
+    $('q-hint').textContent = '这一题不计入 MBTI 计分，只用于把适配画像对应到异性方向。';
+    $('options').innerHTML = GENDERS.map(function(g, i){
+      const sel = state.answers.gender === g.key ? ' sel' : '';
+      return '<button class="opt' + sel + '" data-gender="' + g.key + '">'
+        + '<span class="key">' + 'AB'[i] + '</span>'
+        + '<span>' + g.label + '</span></button>';
+    }).join('');
+    $('options').querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.answers.gender = btn.dataset.gender;
+        renderStep();
+        setTimeout(function(){ if (state.step === 0) goNext(); }, 240);
+      });
+    });
+  } else if (isStage){
+    $('q-stage').textContent = '人群定位 · 不计分';
+    $('q-title').textContent = '你的情感人生阶段是？';
+    $('q-hint').textContent = '这一题不计入 MBTI 计分，只用于匹配年龄区间与画像。';
+    $('options').innerHTML = STAGES.map(function(s, i){
+      const sel = state.answers.stage === s.key ? ' sel' : '';
+      return '<button class="opt' + sel + '" data-stage="' + s.key + '">'
+        + '<span class="key">' + 'ABCDE'[i] + '</span>'
+        + '<span>' + s.label + '</span></button>';
+    }).join('');
+    $('options').querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.answers.stage = btn.dataset.stage;
+        renderStep();
+        setTimeout(function(){ if (state.step === 1) goNext(); }, 240);
+      });
+    });
+  } else {
+    const q = QUESTIONS[step - 2];
+    const dim = DIMS.find(function(d){ return d.key === q.dim; });
+    const inDim = QUESTIONS.slice(0, step - 1).filter(function(x){ return x.dim === q.dim; }).length;
+    $('q-stage').textContent = dim.label + ' · 第 ' + inDim + ' / 20 题';
+    $('q-title').textContent = '更接近你的一侧是？';
+    $('q-hint').textContent = dim.name + ' 维度 · 凭第一感觉选择，不需要权衡太久。';
+    const chosen = state.answers[step - 2];
+    $('options').innerHTML = [
+      ['A', q.a, 'a'], ['B', q.b, 'b']
+    ].map(function(item){
+      const sel = chosen === item[2] ? ' sel' : '';
+      return '<button class="opt' + sel + '" data-ans="' + item[2] + '">'
+        + '<span class="key">' + item[0] + '</span>'
+        + '<span>' + item[1].text + '</span></button>';
+    }).join('');
+    $('options').querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.answers[step - 2] = btn.dataset.ans;
+        renderStep();
+        updateProgress();
+        setTimeout(function(){
+          if (state.step === step && step < TOTAL_STEPS - 1) goNext();
+        }, 240);
+      });
+    });
+  }
+
+  let curAnswer;
+  if (isGender) curAnswer = state.answers.gender;
+  else if (isStage) curAnswer = state.answers.stage;
+  else curAnswer = state.answers[step - 2];
+  $('btn-next').disabled = curAnswer === undefined;
+  $('btn-next').textContent = step === TOTAL_STEPS - 1 ? '查看结果' : '下一步';
+  updateProgress();
+}
+
+function goNext(){
+  // 校验当前题
+  if (state.step === 0 && !state.answers.gender){ showToast('请先选择性别'); return; }
+  if (state.step === 1 && !state.answers.stage){ showToast('请先选择你的情感人生阶段'); return; }
+  if (state.step > 1 && state.answers[state.step - 2] === undefined){ showToast('请先选择一个更接近你的选项'); return; }
+  if (state.step === TOTAL_STEPS - 1){ finish(); return; }
+  state.step++;
+  renderStep();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goPrev(){
+  if (state.step === 0) return;
+  state.step--;
+  renderStep();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   4. 计分与结果生成
+   ============================================================ */
+function computeResult(){
+  const scores = {};
+  DIMS.forEach(function(d){
+    let a = 0, b = 0;
+    QUESTIONS.forEach(function(q, i){
+      if (q.dim !== d.key) return;
+      const ans = state.answers[i];
+      if (ans === 'a') a++; else if (ans === 'b') b++;
+    });
+    const total = a + b || 1;
+    const letter = a >= b ? d.letters[0] : d.letters[1];
+    const strong = Math.max(a, b);
+    scores[d.key] = {
+      letter: letter,
+      pct: Math.round(strong / total * 100),
+      a: a, b: b, total: total
+    };
+  });
+  const type = scores.EI.letter + scores.SN.letter + scores.TF.letter + scores.JP.letter;
+  const stageKey = state.answers.stage || 'youth';
+  const stage = STAGES.find(function(s){ return s.key === stageKey; }) || STAGES[1];
+
+  const gender = state.answers.gender || 'female';
+  const isMale = gender === 'male';
+
+  const key = Object.keys(state.answers).map(function(k){ return k + state.answers[k]; }).join('|');
+  const match = 65 + (hashStr(key) % 28);
+
+  return { type: type, scores: scores, stage: stage, match: match, gender: gender, isMale: isMale };
+}
+
+/* 性别方向：男性的适配画像对应欧美女性 */
+function gtext(text, isMale){
+  if (!isMale) return text;
+  return String(text).replace(/男性/g, '女性').replace(/单身男/g, '单身女');
+}
+
+function moneyOf(scores){
+  const a = scores.TF.letter, b = scores.JP.letter;
+  return MONEY[a + b];
+}
+
+function buildReason(type, scores, profile){
+  const S = scores;
+  const t = TYPES[type];
+
+  const same = (S.SN.letter === 'S'
+    ? '你把生活过得具体——喜欢看得见摸得着的安排，而不是空泛的承诺，这正好对上欧美务实型男性“说清楚、做出来”的相处习惯。'
+    : '你看重意义感与可能性，聊天不只停在天气和账单，这种精神层面的好奇心，容易让愿意深聊的欧美男性觉得和你在一起有意思。')
+    + (S.JP.letter === 'J'
+    ? '你习惯提前定好节奏、答应的事会兑现，在跨文化关系里，这种可预期的可靠感比浪漫更能积累安全感。'
+    : '你允许计划留白，不把对方钉在时间表上，这份弹性恰好缓冲了跨国相处中大量临时变化带来的摩擦。');
+
+  const complement = (S.EI.letter === 'E'
+    ? '你外向、愿意主动表达，能补上不少欧美男性在关系初期“慢热但不排斥”的空白，把两个人从客气推向熟悉。'
+    : '你偏内向、节奏慢，恰好给了关系必要的留白；对方不必一直表演热情，反而更容易放松下来。')
+    + (S.TF.letter === 'T'
+    ? '你偏理性，遇到分歧能就事论事，这对习惯直接沟通的欧美男性是加分项，省掉大量猜测成本。'
+    : '你偏重感受，能接住对方情绪里的细节，而很多欧美男性在“被理解”这件事上其实是长期缺位的。');
+
+  const comm = {
+    ET: '你的沟通是主动而直接的：先说清楚，再谈感受。这与欧美常见的低语境沟通方式高度契合，误会少、效率高。',
+    EF: '你愿意主动开口，也照顾对方情绪，属于热情但不压迫的沟通风格；对方容易感到被欢迎，同时不觉得被审问。',
+    IT: '你的沟通偏少而精：不轻易表态，但说出来都有分量。适合与尊重边界、不追着要即时回应的欧美男性相处。',
+    IF: '你的沟通温和含蓄：先感受、再表达。需要留意的是，低语境文化里的人可能读不懂暗示，把你的感受说成完整的句子会更有效。'
+  }[S.EI.letter + S.TF.letter];
+
+  const values = {
+    SJ: '你的底层逻辑是“把日子过稳”：重承诺、重秩序、重具体生活，与你所适配的欧美务实型男性在长期主义上是一致的。',
+    SP: '你的底层逻辑是“活在真实里”：重视体验与当下，不爱空谈，与同样看重实际相处的欧美男性容易合拍。',
+    NJ: '你的底层逻辑是“为长远布局”：既有图景也有节奏，与目标感强的欧美男性容易形成共同规划的默契。',
+    NP: '你的底层逻辑是“保留可能性”：不喜欢被过早定义，与尊重个人空间、愿意一起探索的欧美男性更契合。'
+  }[S.SN.letter + S.JP.letter];
+
+  return { same: same, complement: complement, comm: comm, values: values, persona: t.persona };
+}
+
+function buildFriction(scores){
+  const S = scores;
+  const list = [];
+  list.push(S.EI.letter === 'I'
+    ? '社交节奏差异：你偏内向，对方若习惯周末连续社交、随时发起对话，会把“需要独处”误读成冷淡。提前说明你的充电方式，比事后解释省力得多。'
+    : '表达强度差异：你习惯主动分享，对方若偏安静，可能觉得信息密度过高。把“我需要一点回应”和“你可以慢一点”说清楚，能减少误会。');
+  list.push(S.SN.letter === 'S'
+    ? '信息接收差异：你重具体事实，对方若习惯抽象讨论或玩笑式夸张，不必急着纠正字面，先确认他真正想表达什么。'
+    : '落地能力差异：你重可能性，对方若要求明确的时间地点，容易觉得你“说了很多但没定”。重要事项给一个具体结论，会稳很多。');
+  list.push(S.TF.letter === 'T'
+    ? '情绪回应差异：你习惯先解决问题，而对方低落时可能只想要被听见。先回应情绪，再给建议，顺序对了效果完全不同。'
+    : '直接度差异：你顾及感受，容易把“直接”听成“冒犯”。欧美沟通里的直接多指就事论事，先确认意图，再决定要不要往心里去。');
+  list.push(S.JP.letter === 'J'
+    ? '计划感差异：你依赖确定性，对方临时改动会让你不安。与其反复忍让，不如约定“改动提前多久告知”这样的具体规则。'
+    : '收口差异：你习惯弹性，对方若需要明确答复，模糊回应会被理解为不上心。关键承诺尽量给到具体时间。');
+  list.push('生活习惯差异：饮食口味、作息时间、清洁标准、周末节奏，这些小事在跨国关系里出现频率最高，提前交流比迁就更有效。');
+  list.push('边界感差异：与父母、孩子、朋友的相处分寸，个人空间的默认距离，节日与送礼的习惯，都值得在关系早期说明清楚。');
+  return list;
+}
+
+function buildSummary(type, scores, profile){
+  const t = TYPES[type];
+  return '你是 ' + type + '（' + t.nick + '）。在跨文化恋爱里，你的核心魅力不是“迎合”，而是'
+    + (scores.TF.letter === 'F' ? '稳定的情绪理解力与真诚' : '清晰的判断力和不拖泥带水的坦诚')
+    + '；最容易走远的方式，是'
+    + (scores.JP.letter === 'J' ? '在确定感之外给对方留一点空间' : '在弹性之外给关键承诺一个明确的时间点')
+    + '。把差异讲成规则，而不是讲成委屈，这段关系就更容易长期运转。';
+}
+
+function renderResult(){
+  const r = computeResult();
+  state.result = r;
+  const t = TYPES[r.type];
+  const money = moneyOf(r.scores);
+  const isMale = r.isMale;
+  const gwMan = isMale ? '欧美单身女性' : '欧美单身男性';
+
+  $('res-code').textContent = r.type;
+  $('res-nick').textContent = t.nick;
+  $('res-match').textContent = r.match + '%';
+  $('res-age').textContent = r.stage.age;
+  $('res-money').textContent = money.name;
+
+  const reason = buildReason(r.type, r.scores, t);
+  const friction = buildFriction(r.scores);
+
+  // 选择优势维度：差值最大的两个
+  const order = DIMS.slice().sort(function(x, y){
+    const mx = Math.abs(r.scores[x.key].a - r.scores[x.key].b);
+    const my = Math.abs(r.scores[y.key].a - r.scores[y.key].b);
+    return my - mx;
+  });
+  const l1 = r.scores[order[0].key].letter;
+  const l2 = r.scores[order[1].key].letter;
+
+  const dimBars = DIMS.map(function(d){
+    const s = r.scores[d.key];
+    return '<div class="dim-row">'
+      + '<span class="dl">' + d.label + '</span>'
+      + '<span class="dtrack"><i style="width:' + s.pct + '%"></i></span>'
+      + '<span class="dp">' + s.pct + '%</span>'
+      + '</div>';
+  }).join('');
+
+  const html = [
+    // 板块 1
+    '<div class="section">',
+      '<div class="s-head"><span class="s-num">01</span><h3 class="s-title">你的 MBTI 专属性格画像</h3></div>',
+      '<div class="s-body">',
+        '<p><strong>' + r.type + ' · ' + t.nick + '</strong></p>',
+        '<p><span class="lead">人格特质：</span>' + t.traits + '</p>',
+        '<p><span class="lead">亲密关系中的核心性格：</span>' + t.intimacy + '</p>',
+        '<p><span class="lead">恋爱相处风格：</span>' + t.love + '</p>',
+      '</div>',
+      '<div class="dim-list">' + dimBars + '</div>',
+      '<p class="tiny-note">四维度倾向占比 · 趣味估算、非科学测量</p>',
+    '</div>',
+
+    // 板块 2
+    '<div class="section">',
+      '<div class="s-head"><span class="s-num">02</span><h3 class="s-title">详细跨文化匹配理由</h3></div>',
+      '<div class="s-body">',
+        '<p class="lead">基于你的四维度数据（' + DIMS.map(function(d){ return d.label + '：' + r.scores[d.key].letter + ' ' + r.scores[d.key].pct + '%'; }).join(' · ') + '），适配逻辑如下。</p>',
+        '<p><strong>性格同频 ·</strong> ' + gtext(reason.same, isMale) + '</p>',
+        '<p><strong>性格互补 ·</strong> ' + gtext(reason.complement, isMale) + '</p>',
+        '<p><strong>沟通模式 ·</strong> ' + gtext(reason.comm, isMale) + '</p>',
+        '<p><strong>三观底层逻辑 ·</strong> ' + gtext(reason.values, isMale) + '</p>',
+      '</div>',
+    '</div>',
+
+    // 板块 3
+    '<div class="section">',
+      '<div class="s-head"><span class="s-num">03</span><h3 class="s-title">跨文化隐藏吸引优势</h3></div>',
+      '<div class="s-body">',
+        '<div class="quote-box">',
+          '<p>你的' + TRAIT[l1] + '，非常容易吸引看重' + VALUE[l1] + '的' + gwMan + '，是你在跨文化恋爱中的隐形高分魅力点。</p>',
+          '<p>再加上你的' + TRAIT[l2] + '，会让对方觉得和你在一起既轻松又被认真对待，这往往是关系继续往下走的关键。</p>',
+        '</div>',
+      '</div>',
+    '</div>',
+
+    // 板块 4
+    '<div class="section">',
+      '<div class="s-head"><span class="s-num">04</span><h3 class="s-title">' + (isMale ? '欧美女性' : '欧美男性') + ' · 专属趣味适配画像</h3></div>',
+      '<div class="kv">',
+        '<div class="kv-row"><span class="k">适配年龄</span><span class="v"><strong>' + r.stage.age + '</strong>　依据第 2 题：' + r.stage.label + '</span></div>',
+        '<div class="kv-row"><span class="k">金钱观</span><span class="v"><strong>' + money.name + '</strong>　' + money.desc + '</span></div>',
+        '<div class="kv-row"><span class="k">人格匹配度</span><span class="v"><strong>' + r.match + '%</strong>　数值区间 65%–92% · 趣味智能生成</span></div>',
+        '<div class="kv-row"><span class="k">画像参考</span><span class="v">' + gtext(t.persona, isMale) + '</span></div>',
+      '</div>',
+      '<p class="tiny-note">趣味估算、非科学测量</p>',
+    '</div>',
+
+    // 板块 5
+    '<div class="section">',
+      '<div class="s-head"><span class="s-num">05</span><h3 class="s-title">跨文化相处摩擦提醒</h3></div>',
+      '<div class="s-body"><div class="bullet">',
+        friction.map(function(f){ return '<div><span class="bdot"></span><span>' + f + '</span></div>'; }).join(''),
+      '</div></div>',
+      '<p class="tiny-note">仅说明客观差异，不涉及任何人群优劣评判</p>',
+    '</div>',
+
+    // 板块 6
+    '<div class="section">',
+      '<div class="s-head"><span class="s-num">06</span><h3 class="s-title">最终趣味匹配小结</h3></div>',
+      '<div class="s-body"><p>' + buildSummary(r.type, r.scores, t) + '</p></div>',
+      '<p class="tiny-note">本结果为趣味模拟，不构成心理诊断或婚恋建议</p>',
+    '</div>'
+  ].join('');
+
+  $('result-sections').innerHTML = html;
+
+  // 触发维度条动画
+  requestAnimationFrame(function(){
+    document.querySelectorAll('.dim-row .dtrack i').forEach(function(el){
+      const w = el.style.width;
+      el.style.width = '0%';
+      requestAnimationFrame(function(){ el.style.width = w; });
+    });
+  });
+}
+
+function buildCopyText(){
+  const r = state.result || computeResult();
+  const t = TYPES[r.type];
+  const money = moneyOf(r.scores);
+  const reason = buildReason(r.type, r.scores, t);
+  const friction = buildFriction(r.scores);
+  const isMale = r.isMale;
+  const gwMan = isMale ? '欧美单身女性' : '欧美单身男性';
+
+  return '【趣味跨文化MBTI人格匹配测试】\n'
+    + '我的性别：' + (isMale ? '男' : '女') + '\n'
+    + '我的类型：' + r.type + ' · ' + t.nick + '\n'
+    + '四维度：' + DIMS.map(function(d){ return d.label + ' ' + r.scores[d.key].letter + '(' + r.scores[d.key].pct + '%)'; }).join(' / ') + '\n'
+    + '人格匹配度：' + r.match + '%\n'
+    + '适配年龄区间：' + r.stage.age + '（' + r.stage.label + '）\n'
+    + '适配金钱观：' + money.name + ' —— ' + money.desc + '\n\n'
+    + '① 性格画像：' + t.traits + t.intimacy + '\n\n'
+    + '② 匹配理由：' + gtext(reason.same + reason.complement + reason.comm + reason.values, isMale) + '\n\n'
+    + '③ 隐藏优势：你的' + TRAIT[r.scores.EI.letter] + '，非常容易吸引看重' + VALUE[r.scores.EI.letter] + '的' + gwMan + '。\n\n'
+    + '④ 摩擦提醒：' + friction.slice(0, 3).join(' ') + '\n\n'
+    + '⑤ 小结：' + buildSummary(r.type, r.scores, t) + '\n\n'
+    + '（本测试为纯娱乐趣味内容，所有百分比与画像均为趣味估算、非科学测量，不构成心理诊断或婚恋建议。）';
+}
+
+/* ============================================================
+   5. 视图切换与事件
+   ============================================================ */
+function switchView(name){
+  ['home', 'quiz', 'result'].forEach(function(v){
+    $('view-' + v).classList.toggle('active', v === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTest(){
+  state.step = 0;
+  state.answers = {};
+  state.result = null;
+  renderStep();
+  switchView('quiz');
+}
+
+function finish(){
+  renderResult();
+  switchView('result');
+}
+
+function copyResult(){
+  const text = state.result ? buildCopyText() : '';
+  if (!text) { showToast('还没有生成结果'); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      showToast('结果文案已复制');
+    }).catch(function(){ fallbackCopy(text); });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('结果文案已复制');
+  } catch (e){
+    showToast('复制失败，请长按选择文字');
+  }
+  document.body.removeChild(ta);
+}
+
+/* 初始化 */
+buildGroups();
+renderStep();
+
+$('btn-start').addEventListener('click', startTest);
+$('btn-prev').addEventListener('click', goPrev);
+$('btn-next').addEventListener('click', goNext);
+$('btn-copy').addEventListener('click', copyResult);
+$('btn-restart').addEventListener('click', function(){
+  startTest();
+});
+
+</script>
+</body>
+</html>
